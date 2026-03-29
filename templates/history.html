@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction History — Smart Career Guidance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .history-wrap { max-width: 1100px; margin: 2.5rem auto; padding: 0 1rem; }
+    .history-wrap h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--accent); font-weight: 600; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .notice { background: #fff3cd; border-left: 4px solid #f0ad4e; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+    thead { background: var(--accent); color: #fff; }
+    th, td { padding: .75rem 1rem; text-align: left; font-size: .9rem; border-bottom: 1px solid #eee; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f5f5ff; }
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; background: var(--accent); color: #fff; }
+    .conf { font-weight: 600; color: var(--accent); }
+    .empty { text-align: center; padding: 3rem; color: #888; }
+    @media (max-width: 700px) { th:nth-child(n+4), td:nth-child(n+4) { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="history-wrap">
+    <a class="back-link" href="/">← Back to Predictor</a>
+    <h1>Prediction History</h1>
+
+    {% if not db_enabled %}
+    <div class="notice">
+      <strong>MySQL not installed.</strong>
+      Install <code>mysql-connector-python</code> and configure your database to enable history logging.
+      See <code>db_setup.sql</code> for the schema.
+    </div>
+    {% elif not rows %}
+    <p class="empty">No predictions have been saved yet. Make a prediction to see it here.</p>
+    {% else %}
+    <p style="margin-bottom:1rem; color:#555;">Showing last {{ rows|length }} prediction(s).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date &amp; Time</th>
+          <th>Top Career</th>
+          <th>Confidence</th>
+          <th>2nd Choice</th>
+          <th>3rd Choice</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.id }}</td>
+          <td>{{ row.predicted_at.strftime('%d %b %Y, %H:%M') }}</td>
+          <td><span class="badge">{{ row.top_career }}</span></td>
+          <td class="conf">{{ row.top_confidence }}%</td>
+          <td>
+            {% if row.all_results|length > 1 %}
+              {{ row.all_results[1].career }}
+              <small style="color:#888">({{ row.all_results[1].confidence }}%)</small>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.all_results|length > 2 %}
+              {{ row.all_results[2].career }}
+              <small style="color:#888">({{ row.all_results[2].confidence }}%)</small>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+</body>
+</html>

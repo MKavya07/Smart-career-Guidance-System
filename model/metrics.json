@@ -1,0 +1,103 @@
+{
+    "dataset_records": 4000,
+    "feature_count": 19,
+    "career_classes": [
+        "Data Scientist",
+        "Government Officer",
+        "Graphic Designer",
+        "HR",
+        "Manager",
+        "Researcher",
+        "Software Engineer",
+        "System Analyst"
+    ],
+    "selected_model": "Random Forest",
+    "model_comparison": {
+        "Logistic Regression": {
+            "train_accuracy": 60.25,
+            "test_accuracy": 60.25,
+            "precision_weighted": 59.59,
+            "recall_weighted": 60.25,
+            "f1_weighted": 59.46
+        },
+        "Decision Tree": {
+            "train_accuracy": 75.78,
+            "test_accuracy": 67.88,
+            "precision_weighted": 75.64,
+            "recall_weighted": 67.88,
+            "f1_weighted": 70.4
+        },
+        "Random Forest": {
+            "train_accuracy": 100.0,
+            "test_accuracy": 72.75,
+            "precision_weighted": 73.54,
+            "recall_weighted": 72.75,
+            "f1_weighted": 72.93
+        }
+    },
+    "cross_validation_accuracy_mean": 72.58,
+    "cross_validation_accuracy_std": 1.58,
+    "classification_report": {
+        "Data Scientist": {
+            "precision": 0.6,
+            "recall": 0.4852941176470588,
+            "f1-score": 0.5365853658536586,
+            "support": 68.0
+        },
+        "Government Officer": {
+            "precision": 0.6696428571428571,
+            "recall": 0.7978723404255319,
+            "f1-score": 0.7281553398058253,
+            "support": 94.0
+        },
+        "Graphic Designer": {
+            "precision": 0.38235294117647056,
+            "recall": 0.49056603773584906,
+            "f1-score": 0.4297520661157025,
+            "support": 53.0
+        },
+        "HR": {
+            "precision": 0.6301369863013698,
+            "recall": 0.6216216216216216,
+            "f1-score": 0.6258503401360545,
+            "support": 74.0
+        },
+        "Manager": {
+            "precision": 0.8390804597701149,
+            "recall": 0.7448979591836735,
+            "f1-score": 0.7891891891891892,
+            "support": 98.0
+        },
+        "Researcher": {
+            "precision": 0.8554913294797688,
+            "recall": 0.8705882352941177,
+            "f1-score": 0.8629737609329446,
+            "support": 170.0
+        },
+        "Software Engineer": {
+            "precision": 0.84375,
+            "recall": 0.7883211678832117,
+            "f1-score": 0.8150943396226416,
+            "support": 137.0
+        },
+        "System Analyst": {
+            "precision": 0.7019230769230769,
+            "recall": 0.6886792452830188,
+            "f1-score": 0.6952380952380952,
+            "support": 106.0
+        },
+        "accuracy": 0.7275,
+        "macro avg": {
+            "precision": 0.6902972063492072,
+            "recall": 0.6859800906342604,
+            "f1-score": 0.685354812111764,
+            "support": 800.0
+        },
+        "weighted avg": {
+            "precision": 0.7353778483287011,
+            "recall": 0.7275,
+            "f1-score": 0.7292917925208472,
+            "support": 800.0
+        }
+    }
+}

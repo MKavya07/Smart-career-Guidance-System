@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="page">
+    <section class="topbar">
+      <p>Signed in as <strong>{{ current_user }}</strong></p>
+      <a href="/logout" class="btn btn-ghost">Logout</a>
+    </section>
+
+    <section class="hero">
+      <p class="kicker">Prediction Result</p>
+      <h1>Top 3 Career Recommendations</h1>
+      <p class="subtitle">Ranked by model confidence score.</p>
+    </section>
+
+    {% if error %}
+      <section class="card shell">
+        <div class="alert">{{ error }}</div>
+        <a href="/" class="btn btn-primary mt">Back to Form</a>
+      </section>
+    {% else %}
+      <section class="cards-3">
+        {% for rec in recommendations %}
+          <article class="card rec-card rank-{{ rec.rank }}">
+            <div class="rec-top">
+              <span class="rank-badge">Rank {{ rec.rank }}</span>
+              <span class="confidence">{{ rec.confidence }}%</span>
+            </div>
+            <h3>{{ rec.career }}</h3>
+            <p>{{ rec.description }}</p>
+            <div class="meter">
+              <span style="width: {{ rec.confidence }}%"></span>
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+
+      <section class="card shell mt-lg">
+        <div class="section-header">
+          <h2>Top Influential Features</h2>
+          <p>Features with highest model importance.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Importance</th>
+                <th>Your Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for f in top_features %}
+                <tr>
+                  <td>{{ f.name }}</td>
+                  <td>{{ f.importance }}</td>
+                  <td>{{ f.value }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {% if graph_flags.confusion_matrix or graph_flags.feature_importance %}
+          <div class="section-header mt-lg">
+            <h2>Model Graphs</h2>
+            <p>Evaluation and explainability plots generated during training.</p>
+          </div>
+
+          <div class="graph-grid">
+            {% if graph_flags.confusion_matrix %}
+              <article class="graph-card">
+                <h3>Confusion Matrix</h3>
+                <img src="{{ url_for('model_graph', filename='confusion_matrix.png') }}" alt="Confusion matrix graph" loading="lazy">
+              </article>
+            {% endif %}
+
+            {% if graph_flags.feature_importance %}
+              <article class="graph-card">
+                <h3>Feature Importance</h3>
+                <img src="{{ url_for('model_graph', filename='feature_importance.png') }}" alt="Feature importance graph" loading="lazy">
+              </article>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <a href="/" class="btn btn-primary mt">Try Another Profile</a>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
